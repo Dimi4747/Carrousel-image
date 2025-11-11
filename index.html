@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #95B8A4;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+        margin: auto;
+        max-width: 800px;
+        animation-delay: 2s;
+        animation-duration: 1s;
+    }
+
+    .container {
+        text-align: center;
+        background-color: #E1EDEB;
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 28px 28px 50px rgba(13, 39, 90, 0.30);
+        transition: transform 0.3s ease;
+        margin-top: 19px;
+        opacity: 100%;
+
+    }
+
+    .container:hover {
+        transform: scale(1.02);
+        box-shadow: 32px 32px 60px rgba(13, 39, 90, 0.40);
+
+    }
+
+    h1 {
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2.5rem;
+        color: white;
+        text-align: center;
+        margin-bottom: 5px;
+        margin-top: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        color: rgb(229, 229, 229);
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+    }
+
+    .carrousel {
+        position: relative;
+        max-width: 900px;
+        margin: auto;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+
+    .carrousel .image {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .carrousel .image img {
+        width: 100%;
+        border-radius: 15px;
+    }
+
+    .container-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(255, 255, 255, 0.8);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        color: #2c3e50;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .carousel-btn:hover {
+        background-color: white;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .container-btn.prev {
+        left: 10px;
+    }
+
+    .container-btn.next {
+        right: 10px;
+    }
+
+    .caption {
+        text-align: center;
+        background-color: rgba(245, 245, 245, 0.055);
+        color: white;
+        padding: 10px;
+        border-radius: 0 0 15px 15px;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+   .chat-bubble {
+    background-color: #ffffffc3;
+    border-radius: 60px;
+    border: 1px solid #e0e0e0;
+    padding: 10px 18px;
+    max-width: 400px;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -2px -2px 7px rgba(255, 255, 255, 0.9);
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 0.5rem;
+    color: #333333;
+    font-size: 1rem;
+    position: relative;
+}
+.chat-bubble:hover{
+    transform: scale(1.02);
+        box-shadow: 32px 32px 80px rgba(13, 39, 40, 0.40);
+}
+      
+.chat-bubble::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: -7px;
+        top: 1px;
+        width: 12px;
+        height: 12px;
+        background-color: #ffffffc3;
+        border-left: 1px solid #e0e0e0;
+        border-bottom: 1px solid #e0e0e0;
+        border-radius: 20px;
+        transform: translateX(-50%) translateY(100%);
+        border: 10px solid transparent;
+        border-top-color: #ffffff;
+        box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -2px -2px 10px rgba(255, 255, 255, 0.9);
+    }
+    .chat-bubble::after {
+        content: "";
+        position: absolute;
+        bottom: 10px;
+        left: -20px;
+        top: 30px;
+        width: 1px;
+        height: 1px;
+        background-color: #ffffffc3;
+        border-left: 1px solid #e0e0e0;
+        border-bottom: 1px solid #e0e0e0;
+        border-radius: 20px;
+        transform: translateX(-50%) translateY(100%);
+        border: 10px solid transparent;
+        border-top-color: #ffffff;
+        box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -2px -2px 10px rgba(255, 255, 255, 0.9);
+    }
+.chat-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 17px px 4px;
+}
+        
+      
+    
+
+</style>
+
+<body>
+    <h1>Carrousel d'image Interactif</h1>
+    <p>Découvrez notre carrousel d'images interactif, qui vous permet de naviguer facilement à travers une galerie
+        d'images.</p>
+        <div class="chat-container">
+             <div class="chat-bubble">
+        Hey!! cliquez sur les fleches
+    </div>
+        </div>
+   
+    <div class="container">
+
+        <div class="carrousel">
+            <button class="container-btn prev">&#10094;</button>
+
+            <div class="image">
+                <img src="img1.jpeg" alt="Image 1">
+                <div class="caption">
+                    <h4>Description de l'image 1</h4>
+                    <p>donnons le descriptif de l'image 1.</p>
+                </div>
+                <img src="img1.jpeg" alt="Image 2">
+                <div class="caption">
+                    <h4>Description de l'image 2</h4>
+                    <p>donnons le descriptif de l'image 2.</p>
+                </div>
+                <img src="img2.jpeg" alt="Image 3">
+                <div class="caption">
+                    <h4>Description de l'image 3</h4>
+                    <p>donnons le descriptif de l'image 3.</p>
+                </div>
+                <img src="img3.jpeg" alt="Image 4">
+                <div class="caption">
+                    <h4>Description de l'image 4</h4>
+                    <p>donnons le descriptif de l'image 4.</p>
+                </div>
+                <img src="img4.jpeg" alt="Image 5">
+                <div class="caption">
+                    <h4>Description de l'image 5</h4>
+                    <p>donnons le descriptif de l'image 5.</p>
+                </div>
+                <img src="img5.jpeg" alt="Image 6">
+                <div class="caption">
+                    <h4>Description de l'image 6</h4>
+                    <p>donnons le descriptif de l'image 6.</p>
+                </div>
+
+            </div>
+            <button class="container-btn next">&#10095;</button>
+
+        </div>
+
+    </div>
+</body>
+</html>
